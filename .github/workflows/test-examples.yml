@@ -20,14 +20,14 @@ permissions:
 jobs:
   current_version_deploy:
     if: github.event_name == 'pull_request' && github.event.action != 'closed'
-    uses: DND-IT/github-workflows/.github/workflows/tf-feature.yaml@v3
+    uses: DND-IT/github-workflows/.github/workflows/tf-feature.yaml@ba71db71879243a2ea7f6ed7f2a4f5cb00010e88 # tf-feature-v0.6.0
     with:
       environment: examples
       tf_dir: examples/complete
 
   feature_destroy:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    uses: DND-IT/github-workflows/.github/workflows/tf-cleanup.yaml@v3
+    uses: DND-IT/github-workflows/.github/workflows/tf-cleanup.yaml@ba71db71879243a2ea7f6ed7f2a4f5cb00010e88 # tf-cleanup-v0.6.0
     with:
       environment: examples
       tf_dir: examples/complete
